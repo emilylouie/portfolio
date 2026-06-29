@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Facebook Design System: Token Architecture · Emily Louie</title>
+    <meta
+      name="description"
+      content="Building machine-readable naming infrastructure for AI-assisted design at scale."
+    />
+    <link rel="stylesheet" href="../../css/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../index.html">Emily Louie</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a class="active" href="../blueprint-components/index.html">Work</a>
+          <span class="separator" aria-hidden="true">·</span>
+          <a href="../../about.html">About</a>
+          <span class="separator" aria-hidden="true">·</span>
+          <a href="../../contact.html">Contact</a>
+        </nav>
+      </header>
+
+      <main class="page-grid">
+        <header class="case-header">
+          <h1 class="case-title hero-headline">Facebook Design System: Token Architecture</h1>
+          <p class="case-description">Machine-readable naming infrastructure for AI-assisted design at scale.</p>
+        </header>
+
+        <section class="case-section" aria-labelledby="context-heading">
+          <h2 id="context-heading">Context</h2>
+          <p>Design tokens are the atomic layer of a design system, the named values for color, typography, spacing, size, and corner radius that everything else is built on. When token naming is inconsistent, the entire system becomes harder to maintain, harder to scale, and impossible to automate.</p>
+          <p>The Facebook Design System had 863 tokens. They didn't have a unified naming framework.</p>
+          <p>Without consistent naming conventions, spec accuracy suffered, engineers were working from token references that were wrong or ambiguous roughly 40% of the time. More critically, as AI-assisted design tooling matured, the system wasn't ready for it. Machine-readable nomenclature isn't a nice-to-have when you're building at Meta's scale. It's infrastructure.</p>
+          <p>I owned this problem end to end.</p>
+        </section>
+
+        <section class="case-section" aria-labelledby="approach-heading">
+          <h2 id="approach-heading">Approach</h2>
+          <p><strong>The framework.</strong> I designed a comprehensive token naming system built around a 4-tier architecture: base → semantic → category → component. Each tier has a specific role, base tokens define raw values, semantic tokens assign meaning, category tokens group by use case, and component tokens map directly to UI elements. This hierarchy isn't just organizational, it's what makes tokens legible to both humans and machines.</p>
+          <p>For each of the five foundational token types (color, typography, spacing, size, and corner radius) I created naming formulas, rules, and a writing style guide that could be applied consistently across the entire library. The goal wasn't just standardization, it was to build naming conventions that an AI model could read, interpret, and generate from.</p>
+          <p><strong>The tool.</strong> A framework is only as good as its adoption. So I built one.</p>
+          <p>The Token Namer is an internal tool built on a modern web stack that validates and generates correctly-named tokens. It has three core features: a guided builder with typeahead that walks designers through the naming formula step by step; a live token browser for exploring the existing library; and, the part I'm most proud of, AI-powered screenshot analysis.</p>
+          <p>The AI feature uses Claude's API to read Figma screenshots, extract visual properties, and suggest compliant token names based on the framework. In practice, a designer can screenshot a component, run it through the tool, and get a naming suggestion in seconds, one that follows every rule in the framework without having to memorize them.</p>
+          <p>This is what "AI-native by practice" actually looks like in a design system context.</p>
+        </section>
+
+        <section class="case-section" aria-labelledby="outcome-heading">
+          <h2 id="outcome-heading">Outcome</h2>
+          <ul>
+            <li><strong>863 tokens</strong> standardized under a unified naming framework across 5 foundational token types</li>
+            <li><strong>118 new tokens</strong> added as part of the framework rollout</li>
+            <li><strong>Spec accuracy improved from 60% to 85%</strong>, a 25-point jump that directly reduces engineering rework and handoff friction</li>
+            <li>A <strong>4-tier token architecture</strong> that supports theming at scale and enables AI-assisted component generation</li>
+            <li>An internal tool that automates token creation, reduces manual naming errors, and demonstrates how LLMs can enforce design system governance at the infrastructure level</li>
+          </ul>
+        </section>
+
+        <section class="case-section" aria-labelledby="insight-heading">
+          <h2 id="insight-heading">Insight</h2>
+          <p>This project changed how I think about the relationship between design systems and AI. Most conversations about AI in design focus on generation, using AI to make things. This was about using AI to enforce standards, making sure the things we make are named correctly, consistently, and in a way that future tooling can understand.</p>
+          <p>The 4-tier architecture wasn't designed for today's workflows. It was designed for the workflows coming next: automated theming, AI-assisted component generation, design-to-code pipelines that don't need a human in the middle to translate token names.</p>
+          <p>What I'd do differently: I'd build the tool earlier in the process and use it as a research instrument. Running designers through the naming builder before the framework was finalized would have surfaced edge cases faster than workshopping them in documents.</p>
+          <p>The thing that stuck with me: naming is a form of design. A token named well is a token that doesn't need to be explained. That's the same standard I hold for any component, any piece of documentation, any system I work on.</p>
+        </section>
+
+        <section class="more-work" aria-labelledby="more-work-heading">
+          <h2 class="section-heading" id="more-work-heading">More work</h2>
+          <div class="more-work-grid">
+            <a class="more-work-card mwc-components" href="../blueprint-components/index.html">
+              <strong>Component Library</strong>
+            </a>
+            <a class="more-work-card mwc-propmate" href="../propmate/index.html">
+              <strong>Propmate</strong>
+            </a>
+            <a class="more-work-card mwc-leadership" href="../design-program-leadership/index.html">
+              <strong>Design Program Leadership</strong>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Emily Louie 2026</p>
+      </footer>
+    </div>
+  </body>
+</html>

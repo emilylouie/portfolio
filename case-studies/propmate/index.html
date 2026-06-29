@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Propmate · Emily Louie</title>
+    <meta
+      name="description"
+      content="How two non-engineers shipped a production Figma plugin using AI-mediated pair programming."
+    />
+    <link rel="stylesheet" href="../../css/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../index.html">Emily Louie</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a class="active" href="../blueprint-components/index.html">Work</a>
+          <span class="separator" aria-hidden="true">·</span>
+          <a href="../../about.html">About</a>
+          <span class="separator" aria-hidden="true">·</span>
+          <a href="../../contact.html">Contact</a>
+        </nav>
+      </header>
+
+      <main class="page-grid">
+        <header class="case-header">
+          <h1 class="case-title hero-headline">Propmate</h1>
+          <p class="case-description">A production Figma plugin built by two non-engineers with AI.</p>
+        </header>
+
+        <section class="case-section" aria-labelledby="context-heading">
+          <h2 id="context-heading">Context</h2>
+          <p>Property naming in a design system sounds like a small problem. It isn't.</p>
+          <p>When Figma component properties don't match their code counterparts, the gap between design and engineering widens. Handoffs get messy. AI-assisted component generation, which depends on machine-readable, consistent naming, breaks down. And in a system with 72+ components and 268+ properties, catching mismatches manually isn't just tedious. It's unreliable.</p>
+          <p>The Facebook Design System needed a way to validate and fix property naming at scale. The catch: the two people who understood the problem most deeply, myself and a cross-functional Production Designer partner, weren't engineers.</p>
+          <p>So we built the tool anyway.</p>
+        </section>
+
+        <section class="case-section" aria-labelledby="approach-heading">
+          <h2 id="approach-heading">Approach</h2>
+          <p><strong>The workflow.</strong> Partnering cross-functionally with a Production Designer, we pioneered an AI-mediated pair programming pattern that let two non-engineers ship production code. The model was simple in principle: Claude acted as the collaborative driver, we acted as the navigators. We worked async, passing diffs back and forth, reviewing each other's changes, and using Claude to write, debug, and iterate on the codebase between sessions.</p>
+          <p>What made it work wasn't just using AI to write code, it was the structure around it. We treated each session like a design critique: clear problem statements, explicit constraints, documented decisions. The same rigor we'd apply to a design system component, we applied to the development process itself.</p>
+          <p><strong>The plugin.</strong> Propmate is a Figma plugin that validates and fixes property names across FDS components in real time. Its core features:</p>
+          <ul>
+            <li><strong>Live validation on selection</strong>, as designers select components, Propmate checks property names against the FDS spec instantly</li>
+            <li><strong>Fuzzy matching</strong>, catches near-misses, not just exact failures, so renamed or slightly off properties don't slip through</li>
+            <li><strong>Match/Alias badge system</strong>, surfaces whether a property is a direct match, an acceptable alias, or a violation, at a glance</li>
+            <li><strong>Figma-specific tier</strong>, accounts for properties that exist only in Figma and don't have code counterparts, so the tool doesn't flag intentional exceptions as errors</li>
+            <li><strong>One-click auto-fix</strong>, corrects flagged property names automatically, without requiring designers to manually look up the right convention</li>
+          </ul>
+          <p>The result is a tool that makes compliance the path of least resistance, you don't have to know the naming rules to follow them.</p>
+        </section>
+
+        <section class="case-section" aria-labelledby="outcome-heading">
+          <h2 id="outcome-heading">Outcome</h2>
+          <ul>
+            <li><strong>72+ components and 268+ properties</strong> covered across the Facebook Design System</li>
+            <li>Property naming kept in sync between Figma and code specs, reducing a key source of handoff friction</li>
+            <li>AI readability for component generation maintained, correctly named properties mean AI tooling can interpret and generate components reliably</li>
+            <li>A demonstrated new collaboration pattern: two non-engineers, working async, shipping production code through structured AI-assisted development</li>
+          </ul>
+          <p>The broader impact of that last point is hard to quantify but worth naming: Propmate changed what felt possible. If two designers can build and ship a production plugin using AI as a development partner, the boundary between design and engineering is more permeable than most organizations assume.</p>
+        </section>
+
+        <section class="case-section" aria-labelledby="insight-heading">
+          <h2 id="insight-heading">Insight</h2>
+          <p>The most interesting thing about this project wasn't the plugin. It was the process.</p>
+          <p>Most discussions about AI in the workplace focus on individual productivity, how much faster can one person move? Propmate was about collective capability, what can two people do together that neither could do alone, with AI as the connective tissue?</p>
+          <p>The async diff workflow we developed is something I think about a lot. It created a natural forcing function for clear communication: you can't pass a diff to a collaborator without explaining what changed and why. That discipline made us better collaborators and better developers simultaneously.</p>
+          <p>What I'd do differently: document the workflow more formally as we went. We developed something genuinely novel and captured it mostly in hindsight. A running log of decisions and patterns would have made it easier to share with others, and would have made a better case study artifact.</p>
+          <p>What this proved: AI-native doesn't mean solo. Some of the most interesting work happens when AI becomes the medium through which two people think together.</p>
+        </section>
+
+        <section class="more-work" aria-labelledby="more-work-heading">
+          <h2 class="section-heading" id="more-work-heading">More work</h2>
+          <div class="more-work-grid">
+            <a class="more-work-card mwc-components" href="../blueprint-components/index.html">
+              <strong>Component Library</strong>
+            </a>
+            <a class="more-work-card mwc-tokens" href="../blueprint-tokens/index.html">
+              <strong>Token Architecture</strong>
+            </a>
+            <a class="more-work-card mwc-leadership" href="../design-program-leadership/index.html">
+              <strong>Design Program Leadership</strong>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Emily Louie 2026</p>
+      </footer>
+    </div>
+  </body>
+</html>
