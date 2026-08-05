@@ -1,4 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,700;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ragna&display=swap');
 
 :root {
   --color-bg: #F5F5F3;
@@ -72,7 +74,7 @@ img {
 
 .brand {
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 400;
   white-space: nowrap;
 }
 
@@ -87,6 +89,11 @@ img {
 
 .site-nav a {
   padding: 4px 0;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  text-decoration: none;
 }
 
 .site-nav a.active,
@@ -108,21 +115,13 @@ img {
 
 .hero {
   display: flex;
-  align-items: stretch;
-  gap: 0;
-  padding: 20px 0 64px;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
 }
 
 .hero-copy {
-  display: grid;
-  gap: 20px;
-  width: 380px;
-  min-width: 380px;
-  flex-shrink: 0;
-  padding-top: 48px;
-  margin-right: -40px;
-  z-index: 2;
-  position: relative;
+  display: none;
 }
 
 .hero-kicker {
@@ -185,6 +184,100 @@ img {
   object-position: center;
 }
 
+.etch-toy-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  aspect-ratio: 900 / 700;
+  margin: 0 auto;
+}
+
+.etch-toy-frame {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.etch-frame-shell {
+  fill: #D62E1F;
+}
+
+.etch-screen-panel {
+  fill: #F5F5F3;
+}
+
+.etch-brand-magic,
+.etch-brand-screen {
+  font-family: "Roboto Condensed", "Ragna", "Arial Narrow", "Helvetica Neue Condensed", sans-serif;
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  fill: #E8C88A;
+  text-transform: uppercase;
+}
+
+.etch-brand-wordmark {
+  font-family: "Roboto Condensed", "Ragna", "Arial Narrow", "Helvetica Neue Condensed", sans-serif;
+  font-size: 40px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  fill: #E8C88A;
+  text-transform: uppercase;
+}
+
+.etch-knob {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #F5F4EF;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.etch-knob-left {
+  left: 6.2%;
+  bottom: 4.2%;
+}
+
+.etch-knob-right {
+  right: 6.2%;
+  bottom: 4.2%;
+}
+
+.etch-screen-canvas {
+  position: absolute;
+  top: 18.57%;
+  left: 8.89%;
+  width: 82.22%;
+  height: 65.71%;
+  border-radius: 20px;
+  background: #d4d4d0;
+  display: block;
+  z-index: 1;
+}
+
+.hero-canvas-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #085D34;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 400px;
+}
+
+.hero-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .hero-color-block {
   background-color: #085D34;
   border-radius: 20px;
@@ -196,7 +289,7 @@ img {
 .section-heading {
   margin: 0 0 20px;
   font-size: 1rem;
-  color: var(--color-crimson);
+  color: #000000;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -210,7 +303,7 @@ img {
   display: block;
   position: relative;
   min-height: 420px;
-  background: var(--color-offwhite);
+  background: #ffffff;
   border-radius: var(--radius);
   overflow: hidden;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
@@ -219,9 +312,15 @@ img {
 .work-card:hover,
 .work-card:focus-visible {
   transform: translateY(-3px);
-  box-shadow: -4px 0 0 var(--color-red);
-  background-color: var(--color-highlight-bg);
+  background-color: #AACEFE;
   text-decoration: none;
+}
+
+.work-card:hover .card-title,
+.work-card:focus-visible .card-title,
+.work-card:hover .card-tags,
+.work-card:focus-visible .card-tags {
+  color: #E4FF96;
 }
 
 .card-body {
@@ -238,11 +337,12 @@ img {
   margin: 0;
   font-size: 1.125rem;
   font-weight: 700;
+  color: #000000;
 }
 
 .card-tags {
   margin: 0;
-  color: var(--color-crimson);
+  color: #D4D4D0;
 }
 
 .page-grid {
@@ -264,7 +364,7 @@ img {
   margin: 0;
   font-size: 1.125rem;
   text-align: right;
-  color: var(--color-accent);
+  color: var(--color-muted);
 }
 
 .case-section {
@@ -275,7 +375,7 @@ img {
 .case-section h2 {
   margin: 0;
   font-size: 1.5rem;
-  color: var(--color-crimson);
+  color: var(--color-muted);
 }
 
 .case-section p,
@@ -322,18 +422,18 @@ img {
 }
 
 .mwc-tokens {
-  background-color: var(--color-accent);
-  color: #ffffff;
+  background-color: var(--color-lime);
+  color: var(--color-ink);
 }
 
 .mwc-propmate {
-  background-color: var(--color-crimson);
-  color: #ffffff;
+  background-color: var(--color-lime);
+  color: var(--color-ink);
 }
 
 .mwc-leadership {
-  background-color: var(--color-ink);
-  color: #ffffff;
+  background-color: var(--color-lime);
+  color: var(--color-ink);
 }
 
 .more-work-card:hover,
@@ -352,7 +452,7 @@ img {
 
 .site-footer {
   padding: 120px 0 12px;
-  color: var(--color-crimson);
+  color: #AACEFE;
   font-size: 0.875rem;
   text-align: left;
 }
@@ -383,13 +483,46 @@ img {
 
 .contact-links a {
   font-size: 1rem;
-  color: var(--color-accent);
+  color: #000000;
 }
 
 .copy-email {
   cursor: pointer;
   font-size: 1rem;
-  color: var(--color-accent);
+  color: #000000;
+}
+
+.contact-links a:hover,
+.contact-links a:focus-visible {
+  background-color: #E4FF96;
+  color: #000000;
+  text-decoration: none;
+}
+
+.contact-links a {
+  font-size: 1rem;
+  color: #000000;
+  display: inline-block;
+  justify-self: start;
+  padding: 2px 6px;
+  margin: -2px -6px;
+}
+
+.copy-email:hover,
+.copy-email:focus-visible {
+  background-color: #E4FF96;
+  color: #000000;
+  text-decoration: none;
+}
+
+.copy-email {
+  cursor: pointer;
+  font-size: 1rem;
+  color: #000000;
+  display: inline-block;
+  justify-self: start;
+  padding: 2px 6px;
+  margin: -2px -6px;
 }
 
 .text-accent {
@@ -426,11 +559,6 @@ img {
   margin-left: auto;
 }
 
-.about-photo-frame:hover {
-  transform: translateY(-3px);
-  box-shadow: -4px 0 0 var(--color-lime);
-}
-
 .about-photo-frame img {
   width: 100%;
   border-radius: 20px;
@@ -463,7 +591,7 @@ img {
 }
 
 .contact-list a {
-  color: var(--color-accent);
+  color: #000000;
 }
 
 @media (max-width: 767px) {
@@ -520,5 +648,25 @@ img {
   .more-work-card:hover,
   .more-work-card:focus-visible {
     transform: none;
+  }
+}
+
+.hero-caption {
+  font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+  font-size: clamp(20px, 4vw, 36px);
+  line-height: 1.3;
+  color: #1a1a1a;
+  text-align: left;
+  max-width: 500px;
+  margin-top: 0;
+}
+
+@media (max-width: 600px) {
+  .hero-caption {
+    max-width: 400px;
+    padding: 0 24px;
+    text-align: left;
+    margin-left: auto;
+    margin-right: auto;
   }
 }

@@ -1,21 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Emily Louie</title>
-    <meta
-      name="description"
-      content="Emily Louie designs systems, content strategy, and AI-assisted workflows for design systems and product teams."
-    />
-    <link rel="stylesheet" href="css/styles.css" />
-  </head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Emily Louie</title>
+  <meta
+    name="description"
+    content="Emily Louie designs systems, content strategy, and AI-assisted workflows"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+</head>
   <body>
     <div class="page">
       <header class="site-header">
         <a class="brand" href="index.html">Emily Louie</a>
         <nav class="site-nav" aria-label="Primary">
-          <a href="case-studies/blueprint-components/index.html">Work</a>
+          <a href="work.html">Work</a>
           <span class="separator" aria-hidden="true">·</span>
           <a href="about.html">About</a>
           <span class="separator" aria-hidden="true">·</span>
@@ -24,58 +25,355 @@
       </header>
 
       <main>
-        <section class="hero" aria-labelledby="hero-title">
-          <div class="hero-copy">
-            <h1 class="hero-title hero-headline" id="hero-title">
-              I design <span class="hero-highlight">systems</span><br>
-              that <em>speak</em> for<br>
-              themselves.
-            </h1>
+        <section class="hero" aria-label="Etch-a-sketch toy animation">
+          <div class="etch-toy-wrapper">
+            <svg class="etch-toy-frame" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid meet">
+              <rect class="etch-frame-shell" x="30" y="20" width="840" height="640" rx="46" />
+              <rect class="etch-screen-panel" x="90" y="140" width="720" height="430" rx="24" />
+              <text class="etch-brand-magic" x="140" y="118">MAGIC</text>
+              <text class="etch-brand-wordmark" x="450" y="124" text-anchor="middle">EM A SKETCH</text>
+              <text class="etch-brand-screen" x="760" y="118" text-anchor="end">SCREEN</text>
+            </svg>
+            <div class="etch-knob etch-knob-left" aria-hidden="true"></div>
+            <div class="etch-knob etch-knob-right" aria-hidden="true"></div>
+            <canvas class="etch-screen-canvas" aria-label="Etch-a-sketch animation"></canvas>
           </div>
-
-          <div class="hero-color-block"></div>
-        </section>
-
-        <section id="work" aria-labelledby="work-heading">
-          <h2 class="section-heading" id="work-heading">Recent work</h2>
-          <div class="work-list">
-            <a class="work-card" href="case-studies/blueprint-components/index.html">
-                <!-- Add image: background-image: url('../../images/blueprint-components.jpg') -->
-              <div class="card-body">
-                <h3 class="card-title">Facebook Design System: Component Library</h3>
-                <p class="card-tags">Systems · Documentation · Accessibility</p>
-              </div>
-            </a>
-
-            <a class="work-card" href="case-studies/blueprint-tokens/index.html">
-                <!-- Add image: background-image: url('../../images/blueprint-tokens.jpg') -->
-              <div class="card-body">
-                <h3 class="card-title">Facebook Design System: Token Architecture</h3>
-                <p class="card-tags">Design Systems · AI · Naming Frameworks</p>
-              </div>
-            </a>
-
-            <a class="work-card" href="case-studies/propmate/index.html">
-                <!-- Add image: background-image: url('../../images/propmate.jpg') -->
-              <div class="card-body">
-                <h3 class="card-title">Propmate</h3>
-                <p class="card-tags">AI · Figma Plugin · Pair Programming</p>
-              </div>
-            </a>
-
-            <a class="work-card" href="case-studies/design-program-leadership/index.html">
-                <!-- Add image: background-image: url('../../images/design-program-leadership.jpg') -->
-              <div class="card-body">
-                <h3 class="card-title">Design Program Leadership</h3>
-                <p class="card-tags">Strategy · XFN · Content Design</p>
-              </div>
-            </a>
-          </div>
-        </section>
+        <p class="hero-caption">Welcome! I’m Emily. I design systems and write things.</p>
+      </section>
       </main>
 
       <footer class="site-footer">
         <p>Emily Louie 2026</p>
       </footer>
     </div>
-    
+
+    <script>
+   (() => {
+  const canvas = document.querySelector('.etch-screen-canvas');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  let width = 0;
+  let height = 0;
+
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    width = rect.width;
+    height = rect.height;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  const DRAW_COLOR = '#3a3a3a';
+  const SCREEN_BG = '#d4d4d0';
+
+  function CX() { return width / 2; }
+  function CY() { return height / 2; }
+
+  function jitter(points, amount) {
+    return points.map((p, i) => {
+      if (i === 0 || i === points.length - 1) return p;
+      return {
+        x: p.x + (Math.random() - 0.5) * amount,
+        y: p.y + (Math.random() - 0.5) * amount
+      };
+    });
+  }
+
+  function densify(points, spacing) {
+    const out = [];
+    for (let i = 0; i < points.length - 1; i++) {
+      const a = points[i], b = points[i + 1];
+      const dist = Math.hypot(b.x - a.x, b.y - a.y);
+      const steps = Math.max(1, Math.floor(dist / spacing));
+      for (let s = 0; s < steps; s++) {
+        const t = s / steps;
+        out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+      }
+    }
+    out.push(points[points.length - 1]);
+    return out;
+  }
+
+  // ---------- Single-line sketchy text (no outline/double-pass) ----------
+  function drawSketchyText(text, size, progress) {
+    ctx.save();
+    ctx.font = `700 ${size}px 'Dancing Script', cursive`;
+    ctx.textBaseline = 'middle';
+    const totalWidth = ctx.measureText(text).width;
+    const startX = CX() - totalWidth / 2;
+    const y = CY();
+
+    ctx.strokeStyle = DRAW_COLOR;
+    ctx.lineWidth = 1.8;
+
+    const revealWidth = totalWidth * progress;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(startX - 5, y - size, revealWidth + 10, size * 2);
+    ctx.clip();
+    ctx.strokeText(text, startX, y);
+    ctx.restore();
+
+    if (progress > 0 && progress < 1) {
+      const dotX = startX + revealWidth;
+      ctx.beginPath();
+      ctx.arc(dotX, y + size * 0.28, 3, 0, Math.PI * 2);
+      ctx.fillStyle = DRAW_COLOR;
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // ---------- Image scenes ----------
+  function fireworksPoints() {
+    const c = CX(), cy = CY();
+    const bursts = [
+      { x: c - 90, y: cy - 40 },
+      { x: c + 70, y: cy - 60 },
+      { x: c - 10, y: cy + 30 }
+    ];
+    let pts = [];
+    bursts.forEach((b, bi) => {
+      const rays = 8;
+      for (let r = 0; r < rays; r++) {
+        const a = (r / rays) * Math.PI * 2;
+        pts.push({ x: b.x, y: b.y });
+        pts.push({ x: b.x + Math.cos(a) * 26, y: b.y + Math.sin(a) * 26 });
+        pts.push({ x: b.x, y: b.y });
+      }
+      if (bi < bursts.length - 1) {
+        pts.push({ x: bursts[bi + 1].x, y: bursts[bi + 1].y });
+      }
+    });
+    return densify(jitter(pts, 3), 4);
+  }
+
+  // Robot with a slash through it ("not a robot")
+  function notRobotPoints() {
+    const c = CX(), cy = CY();
+    const pts = [];
+    // head
+    pts.push({ x: c - 30, y: cy - 60 });
+    pts.push({ x: c - 30, y: cy - 20 });
+    pts.push({ x: c + 30, y: cy - 20 });
+    pts.push({ x: c + 30, y: cy - 60 });
+    pts.push({ x: c - 30, y: cy - 60 });
+    // antenna
+    pts.push({ x: c, y: cy - 60 });
+    pts.push({ x: c, y: cy - 75 });
+    pts.push({ x: c - 5, y: cy - 80 });
+    pts.push({ x: c + 5, y: cy - 80 });
+    pts.push({ x: c, y: cy - 75 });
+    pts.push({ x: c, y: cy - 60 });
+    // eyes
+    pts.push({ x: c - 15, y: cy - 45 });
+    pts.push({ x: c - 15, y: cy - 38 });
+    pts.push({ x: c - 8, y: cy - 38 });
+    pts.push({ x: c - 8, y: cy - 45 });
+    pts.push({ x: c - 15, y: cy - 45 });
+    pts.push({ x: c + 8, y: cy - 45 });
+    pts.push({ x: c + 8, y: cy - 38 });
+    pts.push({ x: c + 15, y: cy - 38 });
+    pts.push({ x: c + 15, y: cy - 45 });
+    pts.push({ x: c + 8, y: cy - 45 });
+    // mouth
+    pts.push({ x: c - 12, y: cy - 28 });
+    pts.push({ x: c + 12, y: cy - 28 });
+    // body
+    pts.push({ x: c - 20, y: cy - 20 });
+    pts.push({ x: c - 20, y: cy + 35 });
+    pts.push({ x: c + 20, y: cy + 35 });
+    pts.push({ x: c + 20, y: cy - 20 });
+    // arms
+    pts.push({ x: c - 20, y: cy });
+    pts.push({ x: c - 40, y: cy + 10 });
+    pts.push({ x: c - 20, y: cy });
+    pts.push({ x: c + 20, y: cy });
+    pts.push({ x: c + 40, y: cy + 10 });
+    pts.push({ x: c + 20, y: cy });
+    // legs
+    pts.push({ x: c - 12, y: cy + 35 });
+    pts.push({ x: c - 12, y: cy + 55 });
+    pts.push({ x: c - 12, y: cy + 35 });
+    pts.push({ x: c + 12, y: cy + 35 });
+    pts.push({ x: c + 12, y: cy + 55 });
+    // slash through it
+    pts.push({ x: c - 55, y: cy + 55 });
+    pts.push({ x: c + 55, y: cy - 75 });
+    return densify(jitter(pts, 2), 4);
+  }
+
+  // System: interconnected nodes/boxes with connecting lines
+  function systemPoints() {
+    const c = CX(), cy = CY();
+    const pts = [];
+    const nodes = [
+      { x: c - 90, y: cy - 40 },
+      { x: c, y: cy - 70 },
+      { x: c + 90, y: cy - 40 },
+      { x: c - 60, y: cy + 40 },
+      { x: c + 60, y: cy + 40 },
+      { x: c, y: cy + 70 }
+    ];
+    const boxSize = 16;
+    function boxAt(n) {
+      pts.push({ x: n.x - boxSize, y: n.y - boxSize });
+      pts.push({ x: n.x + boxSize, y: n.y - boxSize });
+      pts.push({ x: n.x + boxSize, y: n.y + boxSize });
+      pts.push({ x: n.x - boxSize, y: n.y + boxSize });
+      pts.push({ x: n.x - boxSize, y: n.y - boxSize });
+    }
+    boxAt(nodes[0]);
+    pts.push({ x: nodes[0].x, y: nodes[0].y });
+    pts.push({ x: nodes[1].x, y: nodes[1].y });
+    boxAt(nodes[1]);
+    pts.push({ x: nodes[1].x, y: nodes[1].y });
+    pts.push({ x: nodes[2].x, y: nodes[2].y });
+    boxAt(nodes[2]);
+    pts.push({ x: nodes[2].x, y: nodes[2].y });
+    pts.push({ x: nodes[4].x, y: nodes[4].y });
+    boxAt(nodes[4]);
+    pts.push({ x: nodes[4].x, y: nodes[4].y });
+    pts.push({ x: nodes[5].x, y: nodes[5].y });
+    boxAt(nodes[5]);
+    pts.push({ x: nodes[5].x, y: nodes[5].y });
+    pts.push({ x: nodes[3].x, y: nodes[3].y });
+    boxAt(nodes[3]);
+    pts.push({ x: nodes[3].x, y: nodes[3].y });
+    pts.push({ x: nodes[0].x, y: nodes[0].y });
+    pts.push({ x: nodes[1].x, y: nodes[1].y });
+    pts.push({ x: nodes[5].x, y: nodes[5].y });
+    return densify(jitter(pts, 2), 4);
+  }
+
+  // Waves
+  function wavesPoints() {
+    const c = CX(), cy = CY();
+    const pts = [];
+    const rows = 3;
+    for (let row = 0; row < rows; row++) {
+      const y = cy - 30 + row * 30;
+      const dir = row % 2 === 0 ? 1 : -1;
+      const startX = dir === 1 ? c - 120 : c + 120;
+      const endX = dir === 1 ? c + 120 : c - 120;
+      const steps = 6;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const x = startX + (endX - startX) * t;
+        const wy = y + Math.sin(t * Math.PI * 3) * 14;
+        pts.push({ x, y: wy });
+      }
+      if (row < rows - 1) {
+        pts.push({ x: endX, y: y + 30 });
+      }
+    }
+    return densify(jitter(pts, 1.5), 4);
+  }
+
+  function drawPointPath(points, upTo, from) {
+    if (upTo <= 1) return;
+    ctx.strokeStyle = DRAW_COLOR;
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(points[from].x, points[from].y);
+    for (let i = from + 1; i < upTo; i++) {
+      ctx.lineTo(points[i].x, points[i].y);
+    }
+    ctx.stroke();
+    if (upTo < points.length && upTo > 0) {
+      const tip = points[upTo - 1];
+      ctx.beginPath();
+      ctx.arc(tip.x, tip.y, 3, 0, Math.PI * 2);
+      ctx.fillStyle = DRAW_COLOR;
+      ctx.fill();
+    }
+  }
+
+  const scenes = [
+  { type: 'draw', gen: fireworksPoints, drawTime: 1500, pauseTime: 800 }
+];
+
+  let sceneIndex = 0;
+  let currentScene = scenes[0];
+  let points = null;
+  let state = 'drawing';
+  let stateStart = performance.now();
+
+  function resetScene() {
+    currentScene = scenes[sceneIndex];
+    points = currentScene.type === 'draw' ? currentScene.gen() : null;
+    state = 'drawing';
+    stateStart = performance.now();
+  }
+  resetScene();
+
+  function clearScreen() {
+    ctx.fillStyle = SCREEN_BG;
+    ctx.fillRect(0, 0, width, height);
+  }
+
+  function frame(now) {
+    try {
+      clearScreen();
+      const elapsed = now - stateStart;
+
+      if (currentScene.type === 'text') {
+        if (state === 'drawing') {
+          const progress = Math.min(1, elapsed / currentScene.drawTime);
+          drawSketchyText(currentScene.text, currentScene.size, progress);
+          if (progress >= 1) { state = 'pause'; stateStart = now; }
+        } else if (state === 'pause') {
+          drawSketchyText(currentScene.text, currentScene.size, 1);
+          if (elapsed >= currentScene.pauseTime) { state = 'erasing'; stateStart = now; }
+        } else if (state === 'erasing') {
+          const progress = 1 - Math.min(1, elapsed / 500);
+          drawSketchyText(currentScene.text, currentScene.size, Math.max(0, progress));
+          if (progress <= 0) {
+            sceneIndex = (sceneIndex + 1) % scenes.length;
+            resetScene();
+          }
+        }
+      } else {
+        if (!points || points.length === 0) {
+          sceneIndex = (sceneIndex + 1) % scenes.length;
+          resetScene();
+        } else if (state === 'drawing') {
+          const progress = Math.min(1, elapsed / currentScene.drawTime);
+          const head = Math.floor(progress * points.length);
+          drawPointPath(points, head, 0);
+          if (progress >= 1) { state = 'pause'; stateStart = now; }
+        } else if (state === 'pause') {
+          drawPointPath(points, points.length, 0);
+          if (elapsed >= currentScene.pauseTime) { state = 'erasing'; stateStart = now; }
+        } else if (state === 'erasing') {
+          const progress = Math.min(1, elapsed / 600);
+          const tail = Math.floor(progress * points.length);
+          drawPointPath(points, points.length, tail);
+          if (tail >= points.length) {
+            sceneIndex = (sceneIndex + 1) % scenes.length;
+            resetScene();
+          }
+        }
+      }
+    } catch (err) {
+      console.error('Etch-a-sketch animation error, skipping to next scene:', err);
+      sceneIndex = (sceneIndex + 1) % scenes.length;
+      resetScene();
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+})();
+    </script>
+  </body>
+</html>
