@@ -35,6 +35,9 @@
           <p>The Facebook Design System had 863 tokens. They didn't have a unified naming framework.</p>
           <p>Without consistent naming conventions, spec accuracy suffered, engineers were working from token references that were wrong or ambiguous roughly 40% of the time. More critically, as AI-assisted design tooling matured, the system wasn't ready for it. Machine-readable nomenclature isn't a nice-to-have when you're building at Meta's scale. It's infrastructure.</p>
           <p>I owned this problem end to end.</p>
+          <figure class="case-image">
+  <img src="../../images/Token.png" alt="Annotated design token diagram showing button color, icon, gap, and corner radius tokens" />
+</figure>
         </section>
 
         <section class="case-section" aria-labelledby="approach-heading">
@@ -45,6 +48,9 @@
           <p>The Token Namer is an internal tool built on a modern web stack that validates and generates correctly-named tokens. It has three core features: a guided builder with typeahead that walks designers through the naming formula step by step; a live token browser for exploring the existing library; and, the part I'm most proud of, AI-powered screenshot analysis.</p>
           <p>The AI feature uses Claude's API to read Figma screenshots, extract visual properties, and suggest compliant token names based on the framework. In practice, a designer can screenshot a component, run it through the tool, and get a naming suggestion in seconds, one that follows every rule in the framework without having to memorize them.</p>
           <p>This is what "AI-native by practice" actually looks like in a design system context.</p>
+          <figure class="case-image">
+  <img src="../../images/claude-code-toto-demo.svg" alt="Terminal mockup of a Claude Code skill naming a design token" />
+</figure>
         </section>
 
         <section class="case-section" aria-labelledby="outcome-heading">
